@@ -315,6 +315,7 @@ Part of [TRELLIS.2 everywhere](https://huggingface.co/collections/hugging-3d/tre
 | NVIDIA (CUDA C++) | [kernels](https://huggingface.co/kernels/suvadityamuk/trellis2-cuda) · [Space](https://huggingface.co/spaces/suvadityamuk/trellis2-cuda) | [trellis2-cuda](https://github.com/suvadityamuk/trellis2-cuda) |
 | Apple Silicon (Metal) | [kernels](https://huggingface.co/kernels/suvadityamuk/trellis2-metal) | [trellis2-metal](https://github.com/suvadityamuk/trellis2-metal) |
 | AMD (ROCm/HIP) | [kernels](https://huggingface.co/kernels/suvadityamuk/trellis2-rocm) | [trellis2-rocm](https://github.com/suvadityamuk/trellis2-rocm) |
+| TPU (TorchTPU) | | [trellis2-torchtpu](https://github.com/suvadityamuk/trellis2-torchtpu) |
 
 ## Credits
 
