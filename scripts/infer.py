@@ -80,15 +80,24 @@ def binary(build_dir, arch, rebuild):
 def cut_out(image, tmp):
     """The pipeline needs a foreground mask: a transparent background is used as is, otherwise rembg removes it."""
     from PIL import Image
-    im = Image.open(image)
-    if im.mode in ("RGBA", "LA", "PA") and im.getchannel("A").getextrema()[0] < 255:
-        return image
-    try:
-        from rembg import remove
-    except ImportError:
-        die(f"{image} has no transparent background; give a cut-out PNG, or pip install rembg onnxruntime to remove it")
-    print("removing the background (rembg, u2net)", flush=True)
-    remove(im.convert("RGB")).save(tmp)
+    with Image.open(image) as im:
+        if im.mode in ("RGBA", "LA", "PA"):
+            has_alpha = im.getchannel("A").getextrema()[0] < 255
+        elif "transparency" in im.info:
+            has_alpha = im.convert("RGBA").getchannel("A").getextrema()[0] < 255
+        else:
+            has_alpha = False
+        if has_alpha:
+            if im.format == "PNG" or image.endswith(".webp"):
+                return image
+            im.convert("RGBA").save(tmp)
+            return tmp
+        try:
+            from rembg import remove
+        except ImportError:
+            die(f"{image} has no transparent background; give a cut-out PNG, or pip install rembg onnxruntime to remove it")
+        print("removing the background (rembg, u2net)", flush=True)
+        remove(im.convert("RGB")).save(tmp)
     return tmp
 
 
